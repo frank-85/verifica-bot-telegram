@@ -66,7 +66,7 @@ Ogni esito è accompagnato dalla **certezza della valutazione**, che dice quanto
 
 Non devi fidarti sulla parola: queste prove sono pubbliche e puoi controllarle tu.
 
-- **Test automatici** ([![Test](https://github.com/frank-85/verifica-bot-telegram/actions/workflows/test.yml/badge.svg)](https://github.com/frank-85/verifica-bot-telegram/actions/workflows/test.yml)): 563 test Python e 173 JavaScript girano sui server di GitHub, su Linux e Windows, a ogni modifica del codice.
+- **Test automatici** ([![Test](https://github.com/frank-85/verifica-bot-telegram/actions/workflows/test.yml/badge.svg)](https://github.com/frank-85/verifica-bot-telegram/actions/workflows/test.yml)): 564 test Python e 173 JavaScript girano sui server di GitHub, su Linux e Windows, a ogni modifica del codice.
 - **Analisi di sicurezza del codice** ([![CodeQL](https://github.com/frank-85/verifica-bot-telegram/actions/workflows/codeql.yml/badge.svg)](https://github.com/frank-85/verifica-bot-telegram/actions/workflows/codeql.yml)): GitHub CodeQL cerca falle note nel JavaScript, nel Python e nei flussi automatici, a ogni modifica e ogni settimana, con le regole di sicurezza estese. Al 18/11/2026: nessuna segnalazione.
 - **Antivirus:** lo zip della Release è analizzato su [VirusTotal](https://www.virustotal.com/gui/file/7f3d9d2e84d5a8e294000a276d2622139b0bf45476caa9b2eaffddf012f78ac8) da decine di motori antivirus, e lo stesso vale per il [sito dell'app](https://www.virustotal.com/gui/url/f8d103a76bded66c7744f4a3071b9091141a2891def39c6b3e5f201ad397b7cd): all'analisi del 26/11/2026 **nessuno dei 64 motori ha segnalato problemi** per lo zip (versione 1.1), e lo stesso giorno **nessuno dei 93 motori ha segnalato problemi** per il sito. Impronta SHA-256 dello zip: `7f3d9d2e84d5a8e294000a276d2622139b0bf45476caa9b2eaffddf012f78ac8`. Se l'impronta del file che scarichi è diversa, non è quello pubblicato qui.
 - **Nessun programma da installare:** l'app è una pagina web. Installarla sul telefono non scarica un file `.apk` e non chiede permessi (contatti, file, posizione, notifiche).
@@ -105,7 +105,7 @@ Queste verifiche non sono una certificazione e nessuno può garantire l'assenza 
 | `costruisci_icone.py` | Genera le icone da un unico disegno (SVG e PNG coerenti). |
 | `strumenti/vetrina/`, `docs/immagini/` | Lo script che fotografa l'app vera per le immagini di questo README, e le immagini. |
 | `verifica-bot/SKILL.md` | Le istruzioni per usare il motore con un assistente AI (Claude Code): l'assistente raccoglie le prove, il motore calcola l'esito. |
-| `tests/` | 563 test Python e 173 test JavaScript. |
+| `tests/` | 564 test Python e 173 test JavaScript. |
 
 Il motore esiste in due versioni, Python e JavaScript. Una serie di **test di parità** dà gli stessi casi a entrambe e verifica che producano lo stesso risultato: una correzione fatta da una parte sola fa fallire i test.
 
@@ -117,7 +117,7 @@ Servono Python (provato con 3.13), `pytest` e Node.js (provato con Node 22 e 24)
 
 ```
 python -m pytest -q
-python -I costruisci_app.py --numero-test 736
+python -I costruisci_app.py --numero-test 737
 ```
 
 Icone e immagini del README (servono Pillow e Microsoft Edge):

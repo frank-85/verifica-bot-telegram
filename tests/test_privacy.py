@@ -43,6 +43,10 @@ def test_conservazione_email_con_criterio_concreto(pagina):
     assert "12 mesi" not in pagina and "fino alla chiusura della richiesta" in pagina
 
 
+def test_finalita_accanto_a_ogni_base_giuridica(pagina):
+    assert pagina.count("<em>Finalità del trattamento:</em>") == pagina.count("<em>Base giuridica:</em>") == 3
+
+
 def test_email_nel_footer(pagina):
     piede = pagina[pagina.index("<footer>"):]
     assert '<a href="mailto:franklast09v@gmail.com">franklast09v@gmail.com</a>' in piede
