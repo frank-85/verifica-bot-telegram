@@ -52,7 +52,7 @@ def test_nessuna_risorsa_esterna_statica(generato):
     assert not re.search(r'\bsrc="https?:', generato)
     # dal 18/11 (app installabile) i <link> sono ammessi solo verso file dello stesso sito
     collegamenti = re.findall(r'<link\b[^>]*\bhref="([^"]*)"', generato)
-    assert len(collegamenti) == len(re.findall(r"<link\b", generato)) == 4
+    assert len(collegamenti) == len(re.findall(r"<link\b", generato)) == 5
     assert all(not re.match(r"(https?:)?//", h) for h in collegamenti), collegamenti
 
 
