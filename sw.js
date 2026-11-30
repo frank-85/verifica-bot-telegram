@@ -9,6 +9,7 @@ const ATTESA_RETE_MS = 4000; // rete lenta: oltre questo tempo una pagina già s
 const FILE = [
   "./",
   "./index.html",
+  "./privacy.html",
   "./manifest.webmanifest",
   "./icone/icona.svg",
   "./icone/icona-32.png",

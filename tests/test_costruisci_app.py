@@ -68,8 +68,12 @@ def test_firma_link(generato):
     assert 'href="https://github.com/frank-85"' in generato
 
 
-def test_nessuna_email_nella_pagina(generato):
-    pulito = generato.replace("@media", "").replace("tesseract.js@5.1.1", "")
+def test_email_solo_contatto_nel_footer(generato):
+    # 30/11/2026: unica email ammessa, il contatto pubblico nel footer
+    contatto = '<a href="mailto:franklast09v@gmail.com">franklast09v@gmail.com</a>'
+    piede = generato[generato.index('<footer class="piede">'):generato.index("</footer>")]
+    assert generato.count(contatto) == 1 and contatto in piede
+    pulito = generato.replace(contatto, "").replace("@media", "").replace("tesseract.js@5.1.1", "")
     assert not re.search(r"[\w.+-]+@[\w-]+\.[a-z]{2,}\b", pulito)
 
 

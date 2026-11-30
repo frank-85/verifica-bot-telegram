@@ -345,7 +345,8 @@ details.area-dett summary { cursor: pointer; font-weight: 700; padding: 10px 0; 
 
 <footer class="piede">
   <div class="contenitore">
-    <p>Progetto dimostrativo di Francesco Guerra · <a href="https://www.linkedin.com/in/frguerra/" rel="noopener noreferrer" target="_blank">LinkedIn</a> · <a href="https://github.com/frank-85" rel="noopener noreferrer" target="_blank">GitHub</a></p>
+    <p>Progetto dimostrativo di Francesco Guerra · <a href="https://www.linkedin.com/in/frguerra/" rel="noopener noreferrer" target="_blank">LinkedIn</a> · <a href="https://github.com/frank-85" rel="noopener noreferrer" target="_blank">GitHub</a> · <a href="https://frank-85.github.io/verifica-bot-telegram/privacy.html" rel="noopener noreferrer" target="_blank">Informativa privacy</a></p>
+    <p>Contatto: <a href="mailto:franklast09v@gmail.com">franklast09v@gmail.com</a></p>
     <p class="piccolo">Lo strumento rileva segnali di rischio, non formula accuse. Ha finalità informative e non sostituisce pareri legali né verifiche di autorità indipendenti.</p>
   </div>
 </footer>
@@ -397,6 +398,10 @@ details.area-dett summary { cursor: pointer; font-weight: 700; padding: 10px 0; 
   var NOMI_ZONE = { verde: "bassa", giallo: "media", rosso: "alta" };
 
   /* ---------- utilità DOM (niente HTML come stringa) ---------- */
+  var URL_PRIVACY = "https://frank-85.github.io/verifica-bot-telegram/privacy.html";
+  function linkPrivacy() {
+    return el("p", { classe: "piccolo" }, el("a", { href: URL_PRIVACY, target: "_blank", rel: "noopener noreferrer", testo: "Informativa privacy completa" }));
+  }
   function el(tag, attr) {
     var e = document.createElement(tag);
     if (attr) Object.keys(attr).forEach(function (k) {
@@ -865,6 +870,7 @@ details.area-dett summary { cursor: pointer; font-weight: 700; padding: 10px 0; 
       beneficio("Tutto sul tuo dispositivo: ", "risposte, testi e screenshot non vengono inviati né salvati.")));
     corpo.appendChild(el("div", { classe: "avvertenze" }, modello("t-premessa")));
     corpo.appendChild(el("details", { classe: "aiuto" }, el("summary", { testo: "Privacy e dati in breve" }), modello("t-privacy")));
+    corpo.appendChild(linkPrivacy());
   }
 
   function passoBot(corpo) {
@@ -911,7 +917,7 @@ details.area-dett summary { cursor: pointer; font-weight: 700; padding: 10px 0; 
     corpo.appendChild(el("div", { classe: "messaggio info" }, el("strong", { testo: "Privacy: " }),
       "le immagini restano sul tuo dispositivo. Prima di caricarle, oscura numero di telefono, nome, saldo e indirizzi di wallet.",
       el("details", { classe: "aiuto" }, el("summary", { testo: "Come vengono lette" }),
-        el("p", { testo: "Il browser scarica una volta la libreria open source di lettura da cdn.jsdelivr.net (circa 10-15 MB tra programma e dati linguistici). Lo strumento non salva nulla e il servizio riceve solo il tuo indirizzo IP, non l'immagine; il browser può tenerla in cache come per qualsiasi sito." }))));
+        el("p", { testo: "Il browser scarica una volta la libreria open source di lettura da cdn.jsdelivr.net (circa 10-15 MB tra programma e dati linguistici). Lo strumento non salva nulla e il servizio riceve solo il tuo indirizzo IP, non l'immagine; il browser può tenerla in cache come per qualsiasi sito." })), linkPrivacy()));
     var lista = el("ul", { classe: "elenco-file", "aria-label": "Screenshot caricati" });
     var file = el("input", { type: "file", id: "c_file", accept: "image/*", multiple: true, "aria-describedby": "c_file_avviso" });
     file.addEventListener("change", function () {
